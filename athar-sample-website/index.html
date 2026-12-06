@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATHAR (أثر) — Digital Creative Studio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo, Tajawal, Plus Jakarta Sans, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', '"Tajawal"', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Cairo"', 'sans-serif'],
+            arabic: ['"Cairo"', '"Tajawal"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#05020a',
+              900: '#090412',
+              850: '#0e071b',
+              800: '#140a26',
+            },
+            athar: {
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              glow: '#a020f0',
+            },
+          },
+          boxShadow: {
+            'neon-purple': '0 0 28px -4px rgba(168, 85, 247, 0.55), 0 0 12px -2px rgba(192, 132, 252, 0.35)',
+            'card-glow': '0 0 24px rgba(168, 85, 247, 0.24), inset 0 0 18px rgba(168, 85, 247, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="editorial-surface min-h-screen antialiased selection:bg-athar-600 selection:text-white">
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="theme-panel fixed bottom-5 left-5 z-[90] hidden max-w-sm rounded-2xl border px-4 py-3 text-sm shadow-neon-purple backdrop-blur-md"
+  >
+    <div class="flex items-center gap-3">
+      <span class="flex h-2.5 w-2.5 shrink-0 rounded-full bg-athar-400 shadow-[0_0_10px_#c084fc]"></span>
+      <span id="toastMessage" class="font-medium"></span>
+    </div>
+  </div>
+
+  <!-- Floating Quick Contact Dock (WhatsApp, Facebook, Instagram only) -->
+  <aside
+    aria-label="Quick Contact Channels"
+    class="fixed bottom-5 right-5 z-[75] flex flex-col items-center gap-2.5"
+  >
+    <a
+      href="https://wa.me/201106257996?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A3%D8%AB%D8%B1%20(ATHAR)%20%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9."
+      target="_blank"
+      rel="noopener noreferrer"
+      title="WhatsApp — 01106257996"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-purple-300/60 bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white shadow-neon-purple transition hover:scale-110"
+      aria-label="WhatsApp 01106257996"
+    >
+      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.458 3.479 1.328 4.994L2 22l5.188-1.361c1.464.799 3.112 1.221 4.843 1.221 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.172c-.242.68-1.406 1.301-1.93 1.383-.492.078-1.117.109-1.805-.109-.414-.133-.945-.313-1.625-.609-2.859-1.234-4.727-4.125-4.867-4.313-.141-.188-1.156-1.539-1.156-2.938s.734-2.086.992-2.367c.258-.281.563-.352.75-.352.188 0 .375.008.539.016.172.008.406-.063.633.484.242.578.82 2.008.891 2.156.07.148.117.32.023.508-.094.188-.141.305-.281.469-.141.164-.297.367-.422.492-.141.141-.289.297-.125.578.164.281.734 1.211 1.578 1.961 1.086.969 2 1.266 2.281 1.406.281.141.445.117.609-.07.164-.188.703-.82.891-1.102.188-.281.375-.234.633-.141.258.094 1.641.773 1.922.914.281.141.469.211.539.328.07.117.07.68-.172 1.359z" />
+      </svg>
+    </a>
+    <a
+      href="https://www.facebook.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Facebook — ATHER Coding"
+      class="theme-panel flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition hover:scale-110 hover:border-purple-400"
+      aria-label="Facebook ATHER Coding"
+    >
+      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+      </svg>
+    </a>
+    <a
+      href="https://instagram.com/ather.coding"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Instagram — @ather.coding"
+      class="theme-panel flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition hover:scale-110 hover:border-purple-400"
+      aria-label="Instagram @ather.coding"
+    >
+      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+      </svg>
+    </a>
+  </aside>
+
+  <!-- 1. TOP HEADER -->
+  <header id="topNav" class="relative z-40 w-full">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 pt-5 pb-2 sm:px-8 lg:px-12">
+      <!-- Brand Mark -->
+      <a href="#home" class="group flex items-center gap-2.5 focus:outline-none">
+        <svg class="h-7 w-8 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 40" fill="none" aria-label="ATHAR Mark">
+          <path d="M4 34L17 6H23L10 34H4Z" fill="currentColor" class="theme-surface-text text-white" />
+          <path d="M18 34L31 6H37L24 34H18Z" fill="#a855f7" />
+          <path d="M29 22L36 34H30.5L26 26.5L29 22Z" fill="#7e22ce" />
+        </svg>
+        <div class="flex items-baseline gap-2">
+          <span class="theme-surface-text font-display text-lg font-semibold tracking-tight text-white">ATHAR</span>
+          <span class="theme-sub-text font-arabic text-base font-bold text-purple-300">أثر</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary Navigation" class="theme-sub-text hidden items-center gap-5 text-xs font-medium text-gray-300 lg:flex">
+        <a href="#departments" data-i18n="navDepartments" class="transition hover:text-purple-500">الأقسام</a>
+        <a href="#gallery" data-i18n="navGallery" class="transition hover:text-purple-500">الصور وعينة الويب</a>
+        <a href="#order-section" data-i18n="navOrder" class="transition hover:text-purple-500">طلب خدمة</a>
+        <a href="#reviews" data-i18n="navReviews" class="transition hover:text-purple-500">التقييمات</a>
+      </nav>
+
+      <!-- Contact, Theme Toggle (Light/Dark), Language & Actions -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <a
+          href="https://wa.me/201106257996"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="theme-sub-text inline-flex items-center gap-1.5 rounded-full border border-purple-400/45 bg-purple-600/15 px-3 py-1 text-xs font-semibold text-purple-200 transition hover:border-purple-400 hover:bg-purple-600/30"
+        >
+          <span>WhatsApp</span>
+          <span class="font-mono text-[11px]">01106257996</span>
+        </a>
+
+        <a
+          href="https://www.facebook.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="theme-panel theme-sub-text hidden items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition hover:border-purple-400 sm:inline-flex"
+        >
+          <span>Facebook</span>
+        </a>
+
+        <a
+          href="https://instagram.com/ather.coding"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="theme-panel theme-sub-text hidden items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition hover:border-purple-400 sm:inline-flex"
+        >
+          <span>@ather.coding</span>
+        </a>
+
+        <!-- Light / Dark Theme Toggle Button (فاتح / داكن) -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle Light or Dark Theme"
+          class="theme-panel theme-sub-text inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-arabic text-xs font-bold text-purple-200 transition hover:border-purple-400"
+        >
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+          <span id="themeLabel">فاتح / Light</span>
+        </button>
+
+        <button
+          id="openShowreelBtn"
+          type="button"
+          class="theme-sub-text inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-600/15 px-3 py-1 font-arabic text-xs font-bold text-purple-200 transition hover:border-purple-400 hover:bg-purple-600/30"
+        >
+          <span>▶</span>
+          <span data-i18n="showreelBtn">مشاهدة العرض</span>
+        </button>
+
+        <button
+          id="openSearchBtn"
+          type="button"
+          aria-label="Search ATHAR"
+          class="theme-panel theme-sub-text flex h-8 w-8 items-center justify-center rounded-full border text-gray-300 transition hover:border-purple-400"
+        >
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="theme-panel theme-sub-text rounded-full border px-2.5 py-1 font-arabic text-xs font-semibold text-purple-200 transition hover:border-purple-400"
+        >
+          عربي / EN
+        </button>
+
+        <button
+          id="getStartedNavBtn"
+          type="button"
+          class="theme-surface-text font-display text-sm font-medium tracking-wide text-gray-200 transition hover:text-purple-500 sm:text-base"
+        >
+          2026 <span class="mx-1 opacity-40">|</span> <span class="font-semibold">ATHAR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO + TILTED LAPTOP SHOWCASE STAGE -->
+  <section id="home" class="relative z-10 flex min-h-[calc(100vh-120px)] flex-col justify-between px-5 pt-4 pb-6 sm:px-8 lg:px-12">
+    <div class="ambient-orb top-12 right-[12%] h-96 w-96 bg-purple-600/20"></div>
+
+    <div class="mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12 lg:gap-4">
+      <div class="z-20 space-y-5 lg:col-span-4">
+        <h1 class="font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-6xl xl:text-[68px]">
+          <span class="theme-surface-text block text-white">Digital</span>
+          <span class="block bg-gradient-to-r from-purple-600 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent">
+            Agency
+          </span>
+        </h1>
+
+        <div id="editorialBilingualBlock" class="space-y-1.5 border-l-2 border-purple-500/70 pl-4" dir="rtl">
+          <p class="theme-surface-text font-arabic text-xl font-extrabold leading-snug text-white sm:text-2xl">
+            نحوّل أفكارك إلى <span class="text-purple-500">حضور رقمي</span>
+          </p>
+          <p class="theme-sub-text font-arabic text-xs font-medium leading-relaxed text-gray-300/90 sm:text-sm">
+            تصميم، برمجة، ذكاء اصطناعي وتجارب رقمية
+          </p>
+        </div>
+
+        <div class="pt-1">
+          <div class="theme-muted-text mb-2 text-[11px] font-medium uppercase tracking-widest text-gray-400">
+            Inspect ATHAR Division
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="heroDeptPills">
+            <button type="button" data-dept="web" class="hero-dept-pill screen-pill-active rounded-full px-3 py-1 text-xs font-semibold transition">
+              ATHAR WEB
+            </button>
+            <button type="button" data-dept="design" class="theme-panel theme-sub-text hero-dept-pill rounded-full border px-3 py-1 text-xs font-medium transition hover:border-purple-400">
+              DESIGN
+            </button>
+            <button type="button" data-dept="ai" class="theme-panel theme-sub-text hero-dept-pill rounded-full border px-3 py-1 text-xs font-medium transition hover:border-purple-400">
+              AI
+            </button>
+            <button type="button" data-dept="play" class="theme-panel theme-sub-text hero-dept-pill rounded-full border px-3 py-1 text-xs font-medium transition hover:border-purple-400">
+              PLAY
+            </button>
+            <button type="button" data-dept="market" class="theme-panel theme-sub-text hero-dept-pill rounded-full border px-3 py-1 text-xs font-medium transition hover:border-purple-400">
+              MARKET
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="laptop-perspective z-10 lg:col-span-8">
+        <div class="laptop-tilted-assembly mx-auto w-full max-w-[820px]">
+          <div class="relative rounded-t-[22px] border-[3px] border-[#27272e] bg-[#0b0b0f] p-2.5 shadow-[0_28px_80px_rgba(0,0,0,0.45),0_0_55px_rgba(147,51,234,0.22)] sm:p-3.5">
+            <div class="mx-auto mb-2 h-1.5 w-1.5 rounded-full bg-white/25"></div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-purple-500/25 bg-gradient-to-br from-[#140826] via-[#090710] to-[#1e0b38] p-4 text-white sm:p-6">
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2 text-xs font-semibold text-white">
+                  <span class="text-purple-400">✦</span>
+                  <span>ATHAR Studio</span>
+                  <span class="font-arabic text-purple-200/80">| أثر</span>
+                </div>
+                <div class="hidden items-center gap-1 rounded-full border border-white/10 bg-black/40 p-1 text-[10px] text-gray-300 sm:flex">
+                  <button type="button" data-screen-tab="web" class="screen-tab-btn screen-pill-active rounded-full px-2.5 py-0.5 font-semibold">WEB</button>
+                  <button type="button" data-screen-tab="design" class="screen-tab-btn rounded-full px-2.5 py-0.5 hover:text-white">DESIGN</button>
+                  <button type="button" data-screen-tab="ai" class="screen-tab-btn rounded-full px-2.5 py-0.5 hover:text-white">AI</button>
+                  <button type="button" data-screen-tab="play" class="screen-tab-btn rounded-full px-2.5 py-0.5 hover:text-white">PLAY</button>
+                  <button type="button" data-screen-tab="market" class="screen-tab-btn rounded-full px-2.5 py-0.5 hover:text-white">MARKET</button>
+                </div>
+                <button
+                  id="screenConnectBtn"
+                  type="button"
+                  class="rounded-full bg-purple-600/85 px-3 py-1 text-[10px] font-semibold text-white transition hover:bg-purple-500"
+                >
+                  Start Brief
+                </button>
+              </div>
+
+              <div class="relative z-10 mt-4 grid grid-cols-1 items-end gap-4 md:grid-cols-12">
+                <div class="space-y-3 md:col-span-8">
+                  <div id="screenHeadline" class="font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
+                    Digital that <span class="text-purple-300">moves deeper</span>
+                  </div>
+                  <p id="screenDeptCaption" class="font-arabic text-xs text-purple-200/85">
+                    ATHAR WEB — تصميم وتطوير المواقع الإلكترونية والمنصات التفاعلية
+                  </p>
+
+                  <div class="grid grid-cols-3 gap-2.5 pt-1">
+                    <button type="button" data-dept="design" class="screen-stat-card rounded-xl border border-white/15 bg-white/[0.07] p-2.5 text-left backdrop-blur-md transition hover:border-purple-400/70 hover:bg-purple-600/20">
+                      <div class="font-display text-base font-extrabold text-white sm:text-lg">30+</div>
+                      <div class="text-[10px] leading-tight text-purple-200/80">Creative &amp; brand systems</div>
+                    </button>
+                    <button type="button" data-dept="web" class="screen-stat-card rounded-xl border border-white/15 bg-white/[0.07] p-2.5 text-left backdrop-blur-md transition hover:border-purple-400/70 hover:bg-purple-600/20">
+                      <div class="font-display text-base font-extrabold text-white sm:text-lg">120+</div>
+                      <div class="text-[10px] leading-tight text-purple-200/80">Delivered digital builds</div>
+                    </button>
+                    <button type="button" data-dept="ai" class="screen-stat-card rounded-xl border border-white/15 bg-white/[0.07] p-2.5 text-left backdrop-blur-md transition hover:border-purple-400/70 hover:bg-purple-600/20">
+                      <div class="font-display text-base font-extrabold text-purple-300 sm:text-lg">$250K+</div>
+                      <div class="text-[10px] leading-tight text-purple-200/80">Client growth &amp; impact</div>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="md:col-span-4">
+                  <button type="button" data-dept="play" class="w-full rounded-2xl border border-purple-300/25 bg-black/55 p-3 text-left backdrop-blur-md transition hover:border-purple-400/70">
+                    <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-purple-300">
+                      <span>ATHAR PLAY &amp; MARKET</span>
+                      <span>→</span>
+                    </div>
+                    <div class="mt-1.5 font-arabic text-xs font-bold text-white">ألعاب وتجارب ومنتجات رقمية</div>
+                    <p class="mt-1 text-[10px] leading-snug text-gray-300/85">
+                      Interactive experiences, smart bots &amp; digital assets.
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              <div class="relative z-10 mt-4 border-t border-white/10 pt-3">
+                <p class="font-display text-xs font-medium leading-snug text-white/95 sm:text-sm">
+                  We're a <span class="font-semibold text-purple-400">full-cycle digital agency</span> that dives deep into your business and works as a <span class="text-purple-300">creative partner</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative mx-auto -mt-0.5 w-[104%] -ml-[2%] rounded-b-2xl border-t border-white/15 bg-gradient-to-b from-[#232329] to-[#111115] px-4 pt-2 pb-3 shadow-[0_24px_50px_rgba(0,0,0,0.65)]">
+            <div class="mx-auto mt-1 h-3.5 w-32 rounded-md border border-white/10 bg-[#18181d]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-2 pt-4 text-xs sm:flex-row sm:items-end">
+      <div class="leading-snug">
+        <span class="theme-sub-text block font-display text-sm font-medium text-gray-200">website design</span>
+        <span class="theme-muted-text font-arabic text-xs text-purple-300">أثر</span>
+      </div>
+      <div class="text-left leading-snug sm:text-right">
+        <span class="theme-surface-text block font-display text-xs font-semibold text-white sm:text-sm">ATHAR Studio</span>
+        <span class="theme-muted-text font-mono text-[11px] text-purple-300/90">@ather.coding · 01106257996</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FIVE DEPARTMENT CARDS ROW -->
+  <section id="departments" class="relative z-10 py-6 sm:py-8">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <article data-dept="design" tabindex="0" role="button" class="dept-card group cursor-pointer rounded-2xl p-5 text-center focus:outline-none focus:ring-2 focus:ring-purple-400">
+          <div class="theme-muted-text mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-purple-300 transition-transform duration-300 group-hover:scale-110">
+            <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+            </svg>
+          </div>
+          <h2 class="theme-surface-text font-display text-sm font-bold tracking-wider text-white uppercase">ATHAR DESIGN</h2>
+          <p class="theme-sub-text mt-1.5 font-arabic text-xs font-medium leading-relaxed text-purple-200/85">التصميم الجرافيكي<br />والإعلانات</p>
+          <div class="mt-3 flex justify-end">
+            <span class="theme-muted-text inline-flex h-6 w-6 items-center justify-center rounded-full border border-purple-400/50 text-xs transition group-hover:border-purple-300 group-hover:bg-purple-600 group-hover:text-white">→</span>
+          </div>
+        </article>
+
+        <article data-dept="play" tabindex="0" role="button" class="dept-card group cursor-pointer rounded-2xl p-5 text-center focus:outline-none focus:ring-2 focus:ring-purple-400">
+          <div class="theme-muted-text mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-purple-300 transition-transform duration-300 group-hover:scale-110">
+            <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+            </svg>
+          </div>
+          <h2 class="theme-surface-text font-display text-sm font-bold tracking-wider text-white uppercase">ATHAR PLAY</h2>
+          <p class="theme-sub-text mt-1.5 font-arabic text-xs font-medium leading-relaxed text-purple-200/85">تصميم الألعاب<br />والتجارب التفاعلية</p>
+          <div class="mt-3 flex justify-end">
+            <span class="theme-muted-text inline-flex h-6 w-6 items-center justify-center rounded-full border border-purple-400/50 text-xs transition group-hover:border-purple-300 group-hover:bg-purple-600 group-hover:text-white">→</span>
+          </div>
+        </article>
+
+        <article data-dept="ai" tabindex="0" role="button" class="dept-card group cursor-pointer rounded-2xl p-5 text-center focus:outline-none focus:ring-2 focus:ring-purple-400">
+          <div class="theme-muted-text mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-purple-300 transition-transform duration-300 group-hover:scale-110">
+            <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1H3a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2zm-3 11a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm6 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
+            </svg>
+          </div>
+          <h2 class="theme-surface-text font-display text-sm font-bold tracking-wider text-white uppercase">ATHAR AI</h2>
+          <p class="theme-sub-text mt-1.5 font-arabic text-xs font-medium leading-relaxed text-purple-200/85">المساعدون الأذكياء<br />وحلول الذكاء الاصطناعي</p>
+          <div class="mt-3 flex justify-end">
+            <span class="theme-muted-text inline-flex h-6 w-6 items-center justify-center rounded-full border border-purple-400/50 text-xs transition group-hover:border-purple-300 group-hover:bg-purple-600 group-hover:text-white">→</span>
+          </div>
+        </article>
+
+        <article data-dept="market" tabindex="0" role="button" class="dept-card group cursor-pointer rounded-2xl p-5 text-center focus:outline-none focus:ring-2 focus:ring-purple-400">
+          <div class="theme-muted-text mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-purple-300 transition-transform duration-300 group-hover:scale-110">
+            <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+            </svg>
+          </div>
+          <h2 class="theme-surface-text font-display text-sm font-bold tracking-wider text-white uppercase">ATHAR MARKET</h2>
+          <p class="theme-sub-text mt-1.5 font-arabic text-xs font-medium leading-relaxed text-purple-200/85">المتجر والمنتجات<br />الرقمية</p>
+          <div class="mt-3 flex justify-end">
+            <span class="theme-muted-text inline-flex h-6 w-6 items-center justify-center rounded-full border border-purple-400/50 text-xs transition group-hover:border-purple-300 group-hover:bg-purple-600 group-hover:text-white">→</span>
+          </div>
+        </article>
+
+        <article data-dept="web" tabindex="0" role="button" class="dept-card group cursor-pointer rounded-2xl p-5 text-center focus:outline-none focus:ring-2 focus:ring-purple-400">
+          <div class="theme-muted-text mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-purple-300 transition-transform duration-300 group-hover:scale-110">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+              <path d="M2.8 9h18.4M2.8 15h18.4" />
+            </svg>
+          </div>
+          <h2 class="theme-surface-text font-display text-sm font-bold tracking-wider text-white uppercase">ATHAR WEB</h2>
+          <p class="theme-sub-text mt-1.5 font-arabic text-xs font-medium leading-relaxed text-purple-200/85">تصميم وتطوير<br />المواقع الإلكترونية</p>
+          <div class="mt-3 flex justify-end">
+            <span class="theme-muted-text inline-flex h-6 w-6 items-center justify-center rounded-full border border-purple-400/50 text-xs transition group-hover:border-purple-300 group-hover:bg-purple-600 group-hover:text-white">→</span>
+          </div>
+        </article>
+      </div>
+
+      <div id="deptSpotlight" class="theme-panel mt-5 rounded-2xl border px-5 py-4 shadow-card-glow backdrop-blur-md">
+        <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block h-2 w-2 rounded-full bg-purple-500 shadow-[0_0_10px_#c084fc]"></span>
+              <span id="spotlightTitle" class="theme-muted-text font-display text-sm font-bold uppercase tracking-wider text-purple-300">ATHAR WEB</span>
+              <span id="spotlightArabicTitle" class="theme-surface-text font-arabic text-sm font-bold text-white">— تصميم وتطوير المواقع الإلكترونية</span>
+            </div>
+            <p id="spotlightDesc" class="theme-sub-text font-arabic text-xs text-purple-100/80 sm:text-sm">
+              تصميم وتطوير مواقع إلكترونية ومنصات ويب متجاوبة وسريعة بأحدث التقنيات والواجهات العصرية.
+            </p>
+          </div>
+          <button id="spotlightInquiryBtn" type="button" class="btn-athar-primary shrink-0 rounded-full px-4 py-2 font-arabic text-xs font-bold text-white">
+            تأكيد الطلب وإرسال عبر واتساب ←
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVICE ORDER FLOW (DIRECT WHATSAPP REDIRECT) -->
+  <section id="order-section" class="relative z-10 py-6 sm:py-8">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="theme-panel grid grid-cols-1 gap-6 rounded-3xl border p-6 shadow-card-glow backdrop-blur-md lg:grid-cols-12 lg:p-8">
+        <div class="flex flex-col justify-between space-y-5 lg:col-span-5" dir="rtl">
+          <div class="space-y-3">
+            <span class="theme-sub-text inline-flex items-center gap-2 rounded-full border border-purple-400/40 bg-purple-600/15 px-3.5 py-1 text-xs font-bold text-purple-200">
+              <span>⚡</span>
+              <span>طلب خدمة فوري عبر واتساب</span>
+            </span>
+            <h2 class="theme-surface-text font-arabic text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+              اختر خدمتك وأكد طلبك <span class="text-purple-500">مباشرة على واتساب</span>
+            </h2>
+            <p class="theme-sub-text font-arabic text-sm leading-relaxed text-purple-100/80">
+              بمجرد الضغط على زر تأكيد الطلب، يتم فتح واتساب مباشرة على الرقم <span class="font-mono font-bold text-purple-500" dir="ltr">01106257996</span> مع تفاصيل طلبك جاهزة للإرسال.
+            </p>
+          </div>
+
+          <div class="theme-panel-soft rounded-2xl border p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="theme-muted-text text-[11px] font-bold uppercase tracking-wider text-purple-300">ATHAR WEB SAMPLE • عينة ويب</span>
+              <span class="theme-sub-text rounded-full bg-purple-500/15 px-2.5 py-0.5 text-[11px] font-semibold">Gym &amp; Fitness</span>
+            </div>
+            <div class="theme-surface-text mt-2 font-display text-base font-bold text-white">
+              Grove street 69 <span class="theme-muted-text font-arabic text-sm font-bold text-purple-300">— عينة موقع جيم ورياضة</span>
+            </div>
+            <p class="theme-sub-text mt-1 font-arabic text-xs text-gray-300/85">
+              نموذج موقع جيم متكامل كعينة عملية لخدمة تطوير الويب عبر الرابط المباشر.
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-2.5">
+              <a
+                href="https://samera798.github.io/grove-street-67/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-athar-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white"
+              >
+                <span>فتح عينة Grove street 69</span>
+                <span>↗</span>
+              </a>
+              <button type="button" id="orderGymSampleBtn" class="theme-sub-text btn-athar-glass rounded-full px-3.5 py-2 font-arabic text-xs font-bold text-purple-200">
+                اطلب موقع مشابه للجيم
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="directOrderForm" class="theme-panel-soft space-y-4 rounded-2xl border p-5 lg:col-span-7 sm:p-6" dir="rtl">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="orderServiceSelect" class="theme-sub-text block font-arabic text-xs font-bold text-purple-200">اختر الخدمة / القسم *</label>
+              <select id="orderServiceSelect" class="mt-1.5 w-full rounded-xl border border-purple-400/30 bg-obsidian-900 px-3.5 py-2.5 font-arabic text-sm text-white focus:border-purple-400 focus:outline-none">
+                <option value="ATHAR WEB — تصميم وتطوير المواقع الإلكترونية">ATHAR WEB — تصميم وتطوير المواقع الإلكترونية</option>
+                <option value="ATHAR DESIGN — التصميم الجرافيكي والإعلانات">ATHAR DESIGN — التصميم الجرافيكي والإعلانات</option>
+                <option value="ATHAR PLAY — تصميم الألعاب والتجارب التفاعلية">ATHAR PLAY — تصميم الألعاب والتجارب التفاعلية</option>
+                <option value="ATHAR AI — المساعدون الأذكياء وحلول الذكاء الاصطناعي">ATHAR AI — المساعدون الأذكياء وحلول الذكاء الاصطناعي</option>
+                <option value="ATHAR MARKET — المتجر والمنتجات الرقمية">ATHAR MARKET — المتجر والمنتجات الرقمية</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="orderClientName" class="theme-sub-text block font-arabic text-xs font-bold text-purple-200">الاسم الكامل / اسم البراند *</label>
+              <input id="orderClientName" type="text" required placeholder="اكتب اسمك هنا..." class="mt-1.5 w-full rounded-xl border border-purple-400/30 bg-obsidian-900 px-3.5 py-2.5 font-arabic text-sm text-white placeholder-gray-400 focus:border-purple-400 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="orderNotes" class="theme-sub-text block font-arabic text-xs font-bold text-purple-200">تفاصيل المشروع والملاحظات *</label>
+            <textarea id="orderNotes" rows="3" required placeholder="مثال: عايز موقع شبيه بـ Grove street 69 للجيم والرياضة..." class="mt-1.5 w-full rounded-xl border border-purple-400/30 bg-obsidian-900 px-3.5 py-2.5 font-arabic text-sm text-white placeholder-gray-400 focus:border-purple-400 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-col items-stretch justify-between gap-3 pt-1 sm:flex-row sm:items-center">
+            <span class="theme-muted-text font-arabic text-xs text-purple-300/85">
+              سيتم توجيهك تلقائياً إلى واتساب (<span class="font-mono" dir="ltr">01106257996</span>) مع ملخص الطلب.
+            </span>
+            <button type="submit" class="btn-athar-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-arabic text-sm font-extrabold text-white">
+              <span>تأكيد الطلب وإرسال عبر واتساب</span>
+              <span>←</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VISUAL GALLERY & LIVE GYM WEB SAMPLE SHOWCASE -->
+  <section id="gallery" class="relative z-10 py-6 sm:py-8">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end" dir="rtl">
+        <div>
+          <span class="theme-muted-text text-xs font-bold uppercase tracking-widest text-purple-400">VISUAL GALLERY &amp; GYM WEB SAMPLE</span>
+          <h2 class="theme-surface-text mt-1 font-arabic text-2xl font-extrabold text-white sm:text-3xl">
+            معرض الصور والنماذج <span class="text-purple-500">وعينة موقع الجيم</span>
+          </h2>
+        </div>
+        <a href="https://samera798.github.io/grove-street-67/" target="_blank" rel="noopener noreferrer" class="theme-sub-text btn-athar-glass inline-flex items-center gap-2 rounded-full px-4 py-2 font-arabic text-xs font-bold text-purple-200">
+          <span>فتح رابط Grove street 69</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- Interactive Live Embedded Frame for Grove street 69 Gym Web Sample -->
+      <div class="theme-panel mb-6 overflow-hidden rounded-3xl border shadow-card-glow">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-400/20 px-5 py-3.5" dir="rtl">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="rounded-full bg-purple-600 px-3 py-0.5 text-[11px] font-bold text-white">GYM WEB SAMPLE</span>
+            <span class="theme-surface-text font-display text-sm font-bold">Grove street 69</span>
+            <span class="theme-muted-text font-mono text-xs" dir="ltr">https://samera798.github.io/grove-street-67/</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="toggleGymIframeBtn"
+              type="button"
+              class="theme-sub-text btn-athar-glass rounded-full px-3.5 py-1.5 font-arabic text-xs font-bold"
+            >
+              إخفاء / إظهار المعاينة الحية
+            </button>
+            <a
+              href="https://samera798.github.io/grove-street-67/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-athar-primary rounded-full px-4 py-1.5 font-arabic text-xs font-bold text-white"
+            >
+              فتح في نافذة جديدة ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="gymIframeWrapper" class="relative bg-obsidian-950/60">
+          <iframe
+            id="groveGymIframe"
+            src="https://samera798.github.io/grove-street-67/"
+            title="Grove street 69 — Gym Web Sample"
+            loading="lazy"
+            class="h-[420px] w-full border-0 sm:h-[480px]"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="theme-panel-soft flex flex-wrap items-center justify-between gap-2 border-t border-purple-400/15 px-5 py-2.5 text-xs" dir="rtl">
+            <span class="theme-sub-text font-arabic">
+              في حال منع متصفحك عرض الإطار المدمج، يمكنك فتح العينة مباشرة عبر الرابط:
+              <a href="https://samera798.github.io/grove-street-67/" target="_blank" rel="noopener noreferrer" class="font-mono font-bold underline" dir="ltr">
+                https://samera798.github.io/grove-street-67/
+              </a>
+            </span>
+            <button type="button" id="quickGymOrderBarBtn" class="theme-muted-text font-arabic font-bold hover:underline">
+              اطلب موقع جيم مشابه ←
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <article class="dept-card group flex flex-col justify-between overflow-hidden rounded-2xl p-4">
+          <div>
+            <div class="relative mb-4 h-44 overflow-hidden rounded-xl border border-purple-400/25 bg-gradient-to-br from-purple-950 via-obsidian-950 to-fuchsia-950 p-4">
+              <svg class="h-full w-full" viewBox="0 0 360 160" fill="none" aria-label="Grove street 69 Gym Web Mockup">
+                <rect x="12" y="10" width="336" height="140" rx="12" fill="#0b0616" stroke="#a855f7" stroke-opacity="0.45" />
+                <circle cx="275" cy="78" r="46" fill="#9333ea" fill-opacity="0.28" />
+                <text x="28" y="42" fill="#e9d5ff" font-size="14" font-weight="700" font-family="Space Grotesk, sans-serif">GROVE STREET 69</text>
+                <text x="28" y="64" fill="#c084fc" font-size="11" font-family="Cairo, sans-serif">عينة موقع جيم • خدمة تطوير الويب</text>
+                <rect x="28" y="84" width="144" height="24" rx="12" fill="#9333ea" />
+                <text x="36" y="100" fill="#ffffff" font-size="8.8" font-weight="700">samera798.github.io/grove-street-67</text>
+                <rect x="242" y="42" width="68" height="72" rx="10" fill="#1b0c33" stroke="#d8b4fe" stroke-opacity="0.5" />
+                <path d="M256 82H296M262 68V96M290 68V96" stroke="#e9d5ff" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-purple-600/90 px-2.5 py-0.5 text-[10px] font-bold text-white">GYM WEB SAMPLE</span>
+            </div>
+            <h3 class="theme-surface-text font-display text-base font-bold text-white">Grove street 69 — Gym Web Sample</h3>
+            <p class="theme-sub-text mt-1 font-arabic text-xs leading-relaxed text-purple-200/80" dir="rtl">
+              عينة ويب حية لموقع جيم ورياضة ضمن خدمات ATHAR WEB مع رابط مباشر للمعاينة.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2 border-t border-purple-400/15 pt-3">
+            <a href="https://samera798.github.io/grove-street-67/" target="_blank" rel="noopener noreferrer" class="theme-muted-text font-arabic text-xs font-bold transition hover:underline">
+              زيارة الرابط ↗
+            </a>
+            <button
+              type="button"
+              data-gallery-title="Grove street 69 — عينة موقع الجيم"
+              data-gallery-caption="رابط العينة: https://samera798.github.io/grove-street-67/ — نموذج موقع جيم ورياضة ضمن خدمة ATHAR WEB."
+              data-gallery-link="https://samera798.github.io/grove-street-67/"
+              class="theme-sub-text gallery-preview-btn rounded-full border border-purple-400/40 bg-purple-500/15 px-3 py-1 font-arabic text-xs font-semibold transition hover:bg-purple-600 hover:text-white"
+            >
+              تكبير المعاينة
+            </button>
+          </div>
+        </article>
+
+        <article class="dept-card group flex flex-col justify-between overflow-hidden rounded-2xl p-4">
+          <div>
+            <div class="relative mb-4 h-44 overflow-hidden rounded-xl border border-purple-400/25 bg-gradient-to-br from-fuchsia-950 via-obsidian-950 to-purple-950 p-4">
+              <svg class="h-full w-full" viewBox="0 0 360 160" fill="none" aria-label="ATHAR Design Visual Showcase">
+                <rect x="12" y="10" width="336" height="140" rx="12" fill="#090512" stroke="#c084fc" stroke-opacity="0.4" />
+                <circle cx="115" cy="80" r="44" stroke="#e879f9" stroke-width="2" stroke-dasharray="6 4" />
+                <polygon points="115,46 144,102 86,102" fill="#9333ea" fill-opacity="0.55" stroke="#f3e8ff" stroke-width="1.5" />
+                <text x="180" y="64" fill="#ffffff" font-size="14" font-weight="700" font-family="Space Grotesk, sans-serif">ATHAR DESIGN</text>
+                <text x="180" y="86" fill="#e9d5ff" font-size="11" font-family="Cairo, sans-serif">هويات بصرية وإعلانات</text>
+                <text x="180" y="106" fill="#c084fc" font-size="10">Visual Identity &amp; Ad Creatives</text>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-fuchsia-600/85 px-2.5 py-0.5 text-[10px] font-bold text-white">DESIGN &amp; ADS</span>
+            </div>
+            <h3 class="theme-surface-text font-display text-base font-bold text-white">ATHAR DESIGN — Brand &amp; Ad Creatives</h3>
+            <p class="theme-sub-text mt-1 font-arabic text-xs leading-relaxed text-purple-200/80" dir="rtl">
+              تصميم هويات بصرية عصرية وحملات إعلانية جذابة تدعم الثيم الفاتح والداكن.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2 border-t border-purple-400/15 pt-3">
+            <button type="button" data-order-preset="ATHAR DESIGN — التصميم الجرافيكي والإعلانات" data-service-preset="تصميم هوية بصرية وحملة إعلانية" class="theme-muted-text quick-order-trigger font-arabic text-xs font-bold transition hover:underline">
+              اطلب تصميم مشابه ←
+            </button>
+            <button
+              type="button"
+              data-gallery-title="ATHAR DESIGN — التصميم الجرافيكي والإعلانات"
+              data-gallery-caption="تصميم شعارات، هويات بصرية متكاملة، وإعلانات سوشيال ميديا عالية التفاعل بإشراف ATHAR و ATHER Coding."
+              data-gallery-link=""
+              class="theme-sub-text gallery-preview-btn rounded-full border border-purple-400/40 bg-purple-500/15 px-3 py-1 font-arabic text-xs font-semibold transition hover:bg-purple-600 hover:text-white"
+            >
+              تكبير المعاينة
+            </button>
+          </div>
+        </article>
+
+        <article class="dept-card group flex flex-col justify-between overflow-hidden rounded-2xl p-4">
+          <div>
+            <div class="relative mb-4 h-44 overflow-hidden rounded-xl border border-purple-400/25 bg-gradient-to-br from-purple-950 via-obsidian-950 to-indigo-950 p-4">
+              <svg class="h-full w-full" viewBox="0 0 360 160" fill="none" aria-label="ATHAR AI and Play Showcase">
+                <rect x="12" y="10" width="336" height="140" rx="12" fill="#080511" stroke="#a855f7" stroke-opacity="0.45" />
+                <rect x="34" y="38" width="96" height="84" rx="14" fill="#1d0d38" stroke="#c084fc" />
+                <circle cx="64" cy="74" r="7" fill="#e9d5ff" />
+                <circle cx="100" cy="74" r="7" fill="#e9d5ff" />
+                <path d="M68 96H96" stroke="#c084fc" stroke-width="3" stroke-linecap="round" />
+                <text x="150" y="64" fill="#ffffff" font-size="14" font-weight="700" font-family="Space Grotesk, sans-serif">ATHAR AI &amp; PLAY</text>
+                <text x="150" y="86" fill="#e9d5ff" font-size="11" font-family="Cairo, sans-serif">مساعدون أذكياء وألعاب تفاعلية</text>
+                <text x="150" y="106" fill="#c084fc" font-size="10">Smart Bots &amp; Interactive Games</text>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-purple-600/90 px-2.5 py-0.5 text-[10px] font-bold text-white">AI &amp; INTERACTIVE</span>
+            </div>
+            <h3 class="theme-surface-text font-display text-base font-bold text-white">ATHAR AI &amp; PLAY — Smart Experiences</h3>
+            <p class="theme-sub-text mt-1 font-arabic text-xs leading-relaxed text-purple-200/80" dir="rtl">
+              حلول ذكاء اصطناعي وألعاب تفاعلية ومنتجات رقمية جاهزة للطلب الفوري عبر واتساب.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2 border-t border-purple-400/15 pt-3">
+            <button type="button" data-order-preset="ATHAR AI — المساعدون الأذكياء وحلول الذكاء الاصطناعي" data-service-preset="مساعد ذكي أو تجربة تفاعلية" class="theme-muted-text quick-order-trigger font-arabic text-xs font-bold transition hover:underline">
+              اطلب حل ذكي ←
+            </button>
+            <button
+              type="button"
+              data-gallery-title="ATHAR AI & PLAY — المساعدون الأذكياء والتجارب التفاعلية"
+              data-gallery-caption="بناء مساعدين أذكياء، أتمتة تفاعلية، وتجارب ألعاب ويب ممتعة وسريعة الاستجابة."
+              data-gallery-link=""
+              class="theme-sub-text gallery-preview-btn rounded-full border border-purple-400/40 bg-purple-500/15 px-3 py-1 font-arabic text-xs font-semibold transition hover:bg-purple-600 hover:text-white"
+            >
+              تكبير المعاينة
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CLIENT REVIEWS & INTERACTIVE REVIEW SUBMISSION -->
+  <section id="reviews" class="relative z-10 py-6 sm:py-8">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="mb-5 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end" dir="rtl">
+        <div>
+          <span class="theme-muted-text text-xs font-bold uppercase tracking-widest text-purple-400">CLIENT REVIEWS • 4.9 / 5</span>
+          <h2 class="theme-surface-text mt-1 font-arabic text-2xl font-extrabold text-white sm:text-3xl">
+            آراء وتقييمات <span class="text-purple-500">العملاء</span>
+          </h2>
+        </div>
+        <p class="theme-sub-text font-arabic text-xs text-purple-200/80">
+          شاركنا تجربتك مع أثر — يمكنك إضافة تقييمك ليظهر فوراً ضمن القائمة.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div id="reviewsList" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8" dir="rtl">
+          <article class="dept-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="theme-surface-text font-arabic text-sm font-extrabold text-white">كابتن محمود حسن</div>
+              <span class="text-xs font-bold text-amber-400">★★★★★ 5.0</span>
+            </div>
+            <div class="theme-muted-text mt-0.5 text-[11px] font-semibold text-purple-300">ATHAR WEB • عينة موقع الجيم Grove street 69</div>
+            <p class="theme-sub-text mt-2.5 font-arabic text-xs leading-relaxed text-purple-100/85">
+              تصميم موقع الجيم واضح وسريع والعملاء بيقدروا يشوفوا التفاصيل بسهولة ويطلبوا الخدمات مباشرة.
+            </p>
+          </article>
+
+          <article class="dept-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="theme-surface-text font-arabic text-sm font-extrabold text-white">سارة المنصور</div>
+              <span class="text-xs font-bold text-amber-400">★★★★★ 5.0</span>
+            </div>
+            <div class="theme-muted-text mt-0.5 text-[11px] font-semibold text-purple-300">ATHAR DESIGN • هوية بصرية وإعلانات</div>
+            <p class="theme-sub-text mt-2.5 font-arabic text-xs leading-relaxed text-purple-100/85">
+              التزام عالي بالمواعيد وأفكار بصرية مميزة جداً، والهوية الجديدة فرّقت بوضوح في شكل البراند.
+            </p>
+          </article>
+
+          <article class="dept-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="theme-surface-text font-arabic text-sm font-extrabold text-white">يوسف عادل</div>
+              <span class="text-xs font-bold text-amber-400">★★★★★ 4.9</span>
+            </div>
+            <div class="theme-muted-text mt-0.5 text-[11px] font-semibold text-purple-300">ATHAR AI • مساعد ذكي وأتمتة</div>
+            <p class="theme-sub-text mt-2.5 font-arabic text-xs leading-relaxed text-purple-100/85">
+              تنظيم ممتاز وسرعة في التجاوب مع التعديلات، والمساعد الذكي ساعدنا نرد على العملاء بشكل منظم.
+            </p>
+          </article>
+
+          <article class="dept-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="theme-surface-text font-arabic text-sm font-extrabold text-white">ندى إبراهيم</div>
+              <span class="text-xs font-bold text-amber-400">★★★★★ 5.0</span>
+            </div>
+            <div class="theme-muted-text mt-0.5 text-[11px] font-semibold text-purple-300">ATHAR MARKET &amp; PLAY • تجربة تفاعلية</div>
+            <p class="theme-sub-text mt-2.5 font-arabic text-xs leading-relaxed text-purple-100/85">
+              تجربة تعامل راقية من البداية للنهاية وتواصل واضح عبر واتساب في كل خطوة حتى التسليم النهائي.
+            </p>
+          </article>
+        </div>
+
+        <form id="addReviewForm" class="theme-panel space-y-3.5 rounded-2xl border p-5 shadow-card-glow lg:col-span-4" dir="rtl">
+          <h3 class="theme-surface-text font-arabic text-base font-extrabold text-white">أضف تقييمك الآن</h3>
+          <div>
+            <label for="reviewerName" class="theme-sub-text block font-arabic text-xs font-bold text-purple-200">اسمك *</label>
+            <input id="reviewerName" type="text" required placeholder="مثال: أحمد طارق" class="mt-1 w-full rounded-xl border border-purple-400/30 bg-obsidian-950 px-3.5 py-2 font-arabic text-xs text-white focus:border-purple-400 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="reviewerService" class="theme-sub-text block font-arabic text-xs font-bold text-purple-200">الخدمة *</label>
+              <select id="reviewerService" class="mt-1 w-full rounded-xl border border-purple-400/30 bg-obsidian-950 px-3 py-2 font-arabic text-xs text-white focus:border-purple-400 focus:outline-none">
+                <option value="ATHAR WEB">ATHAR WEB</option>
+                <option value="ATHAR DESIGN">ATHAR DESIGN</option>
+                <option value="ATHAR PLAY">ATHAR PLAY</option>
+                <option value="ATHAR AI">ATHAR AI</option>
+                <option value="ATHAR MARKET">ATHAR MARKET</option>
+              </select>
+            </div>
+            <div>
+              <label for="reviewerRating" class="theme-sub-text block font-arabic text-xs font-bold text-purple-200">التقييم *</label>
+              <select id="reviewerRating" class="mt-1 w-full rounded-xl border border-purple-400/30 bg-obsidian-950 px-3 py-2 font-arabic text-xs text-white focus:border-purple-400 focus:outline-none">
+                <option value="5.0">★★★★★ (5.0)</option>
+                <option value="4.9">★★★★★ (4.9)</option>
+                <option value="4.8">★★★★☆ (4.8)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="reviewerComment" class="theme-sub-text block font-arabic text-xs font-bold text-purple-200">رأيك في الخدمة *</label>
+            <textarea id="reviewerComment" rows="3" required placeholder="اكتب تجربتك مع فريق أثر..." class="mt-1 w-full rounded-xl border border-purple-400/30 bg-obsidian-950 px-3.5 py-2 font-arabic text-xs text-white focus:border-purple-400 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="btn-athar-primary w-full rounded-full py-2.5 font-arabic text-xs font-extrabold text-white">
+            نشر التقييم في الصفحة
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. STATS STRIP & FOOTER -->
+  <section id="about" class="theme-panel relative z-10 mt-6 border-t">
+    <div class="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-3 lg:border-r lg:border-purple-400/20 lg:pr-6">
+          <p class="theme-surface-text font-arabic text-lg font-extrabold text-white">أفكار لا حدود لها</p>
+          <p class="theme-muted-text font-display text-xs font-medium text-purple-300/80">Limitless Creativity.</p>
+          <div class="mt-2 h-1 w-24 overflow-hidden rounded-full bg-purple-950/30">
+            <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-400"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 text-center lg:col-span-5">
+          <div class="group cursor-default">
+            <div class="theme-muted-text mx-auto mb-1 flex h-7 w-7 items-center justify-center text-purple-300 transition group-hover:scale-110">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z" />
+              </svg>
+            </div>
+            <div class="theme-surface-text font-display text-xl font-extrabold text-white sm:text-2xl">100+</div>
+            <div class="theme-sub-text font-arabic text-xs text-purple-200/75">مشروع ناجح</div>
+          </div>
+
+          <div class="group cursor-default border-x border-purple-400/20 px-2">
+            <div class="theme-muted-text mx-auto mb-1 flex h-7 w-7 items-center justify-center text-purple-300 transition group-hover:scale-110">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+              </svg>
+            </div>
+            <div class="theme-surface-text font-display text-xl font-extrabold text-white sm:text-2xl">50K+</div>
+            <div class="theme-sub-text font-arabic text-xs text-purple-200/75">عميل سعيد</div>
+          </div>
+
+          <div class="group cursor-default">
+            <div class="theme-muted-text mx-auto mb-1 flex h-7 w-7 items-center justify-center text-purple-300 transition group-hover:scale-110">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+              </svg>
+            </div>
+            <div class="theme-surface-text font-display text-xl font-extrabold text-white sm:text-2xl">4.9/5</div>
+            <div class="theme-sub-text font-arabic text-xs text-purple-200/75">تقييمات العملاء</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4 lg:col-span-4 lg:border-l lg:border-purple-400/20 lg:pl-6">
+          <div class="text-right" dir="rtl">
+            <p class="theme-surface-text font-arabic text-sm font-extrabold text-white sm:text-base">
+              مع أثر .. <span class="text-purple-500">مستقبلك الرقمي يبدأ الآن</span>
+            </p>
+            <p class="theme-muted-text font-display text-[11px] text-purple-200/75" dir="ltr">
+              With ATHAR .. Your Digital Future Starts Now
+            </p>
+          </div>
+          <a
+            href="#order-section"
+            aria-label="Go to Service Order Form"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-purple-300/70 bg-purple-600/25 text-lg text-purple-200 shadow-neon-purple transition hover:scale-105 hover:bg-purple-600 hover:text-white"
+          >
+            →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar with WhatsApp, Facebook, Instagram -->
+    <footer class="theme-panel-soft border-t">
+      <div class="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 py-4 text-xs sm:flex-row sm:px-6 lg:px-10">
+        <div class="theme-sub-text flex flex-wrap items-center justify-center gap-4">
+          <a href="https://wa.me/201106257996" target="_blank" rel="noopener noreferrer" class="transition hover:text-purple-500">WhatsApp: 01106257996</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="transition hover:text-purple-500">Facebook: ATHER Coding</a>
+          <a href="https://instagram.com/ather.coding" target="_blank" rel="noopener noreferrer" class="transition hover:text-purple-500">Instagram: @ather.coding</a>
+        </div>
+
+        <div class="theme-sub-text flex flex-wrap items-center justify-center gap-4">
+          <button type="button" data-legal="privacy" class="legal-trigger transition hover:text-purple-500">Privacy Policy</button>
+          <span class="opacity-30">|</span>
+          <button type="button" data-legal="terms" class="legal-trigger transition hover:text-purple-500">Terms of Service</button>
+          <span class="opacity-30">|</span>
+          <button type="button" data-legal="faq" class="legal-trigger transition hover:text-purple-500">FAQ</button>
+        </div>
+
+        <div class="theme-muted-text text-center sm:text-right">
+          <span>© 2026 ATHAR. All rights reserved.</span>
+          <span class="mx-1.5 opacity-30">|</span>
+          <span>ATHER Coding</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- MODAL 1: SHOWREEL WALKTHROUGH MODAL -->
+  <div id="showreelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="showreelTitle">
+    <div class="theme-panel modal-pop relative w-full max-w-2xl rounded-3xl border p-6 shadow-neon-purple sm:p-8">
+      <button id="closeShowreelBtn" type="button" aria-label="Close Showreel" class="theme-sub-text absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-purple-400/30 transition hover:border-purple-400">✕</button>
+      <span class="theme-muted-text text-xs font-bold uppercase tracking-widest text-purple-400">ATHAR STUDIO SHOWREEL</span>
+      <h3 id="showreelTitle" class="theme-surface-text mt-1 font-arabic text-2xl font-extrabold text-white">جولة سريعة في عوالم <span class="text-purple-500">أثر الرقمية</span></h3>
+      <p class="theme-sub-text mt-1 font-arabic text-sm text-purple-200/80">تعرّف على أقسامنا الخمسة وكيفية تحويل فكرتك إلى منتج رقمي متكامل.</p>
+
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="theme-panel-soft rounded-2xl border p-4">
+          <div class="theme-muted-text text-xs font-bold text-purple-300">01 • ATHAR DESIGN</div>
+          <p class="theme-sub-text mt-1 font-arabic text-xs">هويات بصرية، تصميمات إعلانية، ومحتوى بصري متقن.</p>
+        </div>
+        <div class="theme-panel-soft rounded-2xl border p-4">
+          <div class="theme-muted-text text-xs font-bold text-purple-300">02 • ATHAR PLAY</div>
+          <p class="theme-sub-text mt-1 font-arabic text-xs">ألعاب تفاعلية وتجارب رقمية جذابة للعلامات التجارية.</p>
+        </div>
+        <div class="theme-panel-soft rounded-2xl border p-4">
+          <div class="theme-muted-text text-xs font-bold text-purple-300">03 • ATHAR AI</div>
+          <p class="theme-sub-text mt-1 font-arabic text-xs">مساعدون أذكياء وأتمتة ذكية لتسريع خدمة العملاء والأعمال.</p>
+        </div>
+        <div class="theme-panel-soft rounded-2xl border p-4">
+          <div class="theme-muted-text text-xs font-bold text-purple-300">04 • ATHAR MARKET &amp; WEB</div>
+          <p class="theme-sub-text mt-1 font-arabic text-xs">متاجر ومنتجات رقمية ومواقع ويب بعينة جيم Grove street 69.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <a href="#order-section" id="showreelStartBtn" class="btn-athar-primary rounded-full px-6 py-2.5 font-arabic text-sm font-bold text-white">ابدأ مشروعك الآن ←</a>
+        <button id="closeShowreelSecondaryBtn" type="button" class="theme-sub-text btn-athar-glass rounded-full px-5 py-2.5 font-arabic text-sm font-semibold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SEARCH MODAL -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/75 p-4 pt-20 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Search ATHAR">
+    <div class="theme-panel modal-pop w-full max-w-xl rounded-3xl border p-5 shadow-neon-purple">
+      <div class="flex items-center gap-3 border-b border-purple-400/20 pb-3">
+        <svg class="h-5 w-5 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input id="searchInput" type="text" placeholder="ابحث في أقسام أثر أو عينة الجيم Grove street 69..." class="theme-surface-text w-full bg-transparent font-arabic text-sm focus:outline-none" />
+        <button id="closeSearchBtn" type="button" class="theme-sub-text rounded-lg border border-purple-400/30 px-2.5 py-1 text-xs hover:border-purple-400">ESC</button>
+      </div>
+      <div id="searchResults" class="mt-4 max-h-72 space-y-2 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: GALLERY PREVIEW MODAL -->
+  <div id="galleryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="theme-panel modal-pop relative w-full max-w-lg rounded-3xl border p-6 shadow-neon-purple" dir="rtl">
+      <button id="closeGalleryBtn" type="button" aria-label="إغلاق المعاينة" class="theme-sub-text absolute top-5 left-5 flex h-9 w-9 items-center justify-center rounded-full border border-purple-400/30 transition hover:border-purple-400">✕</button>
+      <span class="theme-muted-text text-xs font-bold uppercase tracking-widest text-purple-400">ATHAR PREVIEW</span>
+      <h3 id="galleryModalTitle" class="theme-surface-text mt-1 font-arabic text-xl font-extrabold text-white"></h3>
+      <p id="galleryModalCaption" class="theme-sub-text mt-3 font-arabic text-sm leading-relaxed text-purple-100/85"></p>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <a id="galleryModalExternalLink" href="https://samera798.github.io/grove-street-67/" target="_blank" rel="noopener noreferrer" class="btn-athar-primary rounded-full px-5 py-2.5 font-arabic text-xs font-bold text-white">
+          فتح رابط Grove street 69 ↗
+        </a>
+        <button id="galleryModalOrderBtn" type="button" class="theme-sub-text btn-athar-glass rounded-full px-5 py-2.5 font-arabic text-xs font-bold">
+          اطلب خدمة مماثلة عبر واتساب ←
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: LEGAL & FAQ MODAL -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="theme-panel modal-pop relative w-full max-w-lg rounded-3xl border p-6 shadow-neon-purple" dir="rtl">
+      <button id="closeLegalBtn" type="button" aria-label="إغلاق" class="theme-sub-text absolute top-5 left-5 flex h-9 w-9 items-center justify-center rounded-full border border-purple-400/30 transition hover:border-purple-400">✕</button>
+      <h3 id="legalTitle" class="theme-muted-text font-arabic text-xl font-extrabold text-purple-300"></h3>
+      <div id="legalBody" class="theme-sub-text mt-3 space-y-2.5 font-arabic text-sm leading-relaxed text-purple-100/85"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
